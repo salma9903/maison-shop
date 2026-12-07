@@ -51,17 +51,6 @@ src/app/
 └── admin/               admin-layout, dashboard, products, product-form, categories, orders, users
 ```
 
-## Différences avec le texte du TP (et pourquoi)
-
-| Dans le TP | Dans ce projet | Raison |
-|---|---|---|
-| `app.module.ts` + `HttpClientModule` | composants *standalone* + `provideHttpClient()` dans `app.config.ts` | c'est ce que génère `ng new` depuis Angular 17 |
-| `@import "~bootstrap/…"` dans styles.css | Bootstrap et font-awesome ajoutés dans `angular.json` (`styles`) | le `~` ne marche plus avec le nouveau builder d'Angular |
-| `map` / `startWith` / `catchError` répétés dans chaque méthode | opérateur `withDataState()` dans `product.state.ts` | même logique, sans copier-coller |
-| `*ngIf`, `*ngFor`, `ngSwitch` | `@if`, `@for`, `@switch` | nouvelle syntaxe Angular 17+ |
-| `product-add` et `product-edit` séparés | un seul `product-form` (ajout et modification) | évite de dupliquer le formulaire |
-| json-server dernière version | `json-server@0.17.4` | la v1 ne gère plus `name_like` utilisé par la recherche |
-
 ## Remarque sécurité
 
 La connexion vérifie l'e-mail et le mot de passe dans `db.json` : c'est suffisant pour un TP,
