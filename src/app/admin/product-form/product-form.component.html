@@ -1,0 +1,82 @@
+<div class="d-flex align-items-center gap-3 mb-4">
+  <a routerLink="/admin/products" class="btn btn-outline-secondary btn-sm"><i class="fa fa-arrow-left"></i></a>
+  <h2 class="mb-0">{{ isEdit() ? 'Modifier le produit n° ' + id() : 'Nouveau produit' }}</h2>
+</div>
+
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<form [formGroup]="productFormGroup" (ngSubmit)="onSaveProduct()" novalidate>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm"><div class="card-body">
+        <div class="mb-3">
+          <label class="form-label">Nom</label>
+          <input type="text" class="form-control" formControlName="name" [class.is-invalid]="isInvalid('name')" />
+          <div class="invalid-feedback">Le nom est obligatoire (3 caractères min.)</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" rows="3" formControlName="description" [class.is-invalid]="isInvalid('description')"></textarea>
+          <div class="invalid-feedback">300 caractères maximum</div>
+        </div>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Prix (DT)</label>
+            <input type="number" step="0.001" class="form-control" formControlName="price" [class.is-invalid]="isInvalid('price')" />
+            <div class="invalid-feedback">Prix obligatoire et positif</div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Ancien prix (promo)</label>
+            <input type="number" step="0.001" class="form-control" formControlName="oldPrice" placeholder="facultatif" />
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Quantité en stock</label>
+            <input type="number" class="form-control" formControlName="quantity" [class.is-invalid]="isInvalid('quantity')" />
+            <div class="invalid-feedback">Quantité ≥ 0 obligatoire</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 mb-3">
+            <label class="form-label">Catégorie</label>
+            <select class="form-select" formControlName="categoryId" [class.is-invalid]="isInvalid('categoryId')">
+              <option [ngValue]="null" disabled>Choisir…</option>
+              @for (c of categories(); track c.id) { <option [ngValue]="c.id">{{ c.name }}</option> }
+            </select>
+            <div class="invalid-feedback">Choisissez une catégorie</div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Note (0 à 5)</label>
+            <input type="number" step="0.1" class="form-control" formControlName="rating" [class.is-invalid]="isInvalid('rating')" />
+            <div class="invalid-feedback">Entre 0 et 5</div>
+          </div>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="selected" formControlName="selected" />
+          <label class="form-check-label" for="selected">Mettre en avant sur la page d'accueil</label>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="available" formControlName="available" />
+          <label class="form-check-label" for="available">Visible dans la boutique</label>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm"><div class="card-body">
+        <label class="form-label">Image (URL)</label>
+        <input type="text" class="form-control mb-3" formControlName="image" placeholder="https://… ou assets/photo.jpg"
+               [class.is-invalid]="isInvalid('image')" />
+        <div class="invalid-feedback mb-2">L'image est obligatoire</div>
+        @if (productFormGroup.value.image) {
+          <img [src]="productFormGroup.value.image" class="img-fluid rounded" alt="Aperçu" />
+        } @else {
+          <div class="bg-light rounded text-center text-muted py-5"><i class="fa fa-picture-o fa-3x"></i></div>
+        }
+      </div></div>
+      <button type="submit" class="btn btn-success w-100 mt-3" [disabled]="saving()">
+        @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+        <i class="fa fa-save"></i> Enregistrer
+      </button>
+    </div>
+  </div>
+</form>

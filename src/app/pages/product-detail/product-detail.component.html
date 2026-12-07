@@ -1,0 +1,58 @@
+<div class="container py-4">
+  <a routerLink="/catalogue" class="text-decoration-none text-muted"><i class="fa fa-arrow-left"></i> Retour au catalogue</a>
+
+  @switch (state()?.dataState) {
+    @case (DataStateEnum.ERROR) {
+      <div class="text-center py-5">
+        <h2>Produit introuvable</h2>
+        <p class="text-muted">Ce produit n'existe pas ou n'est plus disponible.</p>
+      </div>
+    }
+    @case (DataStateEnum.LOADED) {
+      @if (product(); as p) {
+        <div class="row g-5 mt-1">
+          <div class="col-md-6">
+            <img [src]="p.image" [alt]="p.name" class="img-fluid rounded shadow-sm w-100" />
+          </div>
+          <div class="col-md-6">
+            <small class="text-muted text-uppercase">{{ categoryName() }}</small>
+            <h1 class="h2">{{ p.name }}</h1>
+            <div class="text-warning mb-2">
+              @for (i of [1, 2, 3, 4, 5]; track i) {
+                <i class="fa" [class.fa-star]="i <= stars()" [class.fa-star-o]="i > stars()"></i>
+              }
+              <small class="text-muted ms-1">{{ p.rating }}/5</small>
+            </div>
+            <div class="my-3">
+              <span class="fs-2 fw-bold text-brand">{{ p.price | dt }}</span>
+              @if (p.oldPrice) { <s class="text-muted ms-2">{{ p.oldPrice | dt }}</s> }
+            </div>
+            <p class="lead fs-6">{{ p.description }}</p>
+
+            @if (p.quantity > 0) {
+              <p class="text-success fw-semibold"><i class="fa fa-check-circle"></i> En stock ({{ p.quantity }} disponibles)</p>
+              <div class="d-flex gap-3 align-items-center">
+                <div class="input-group" style="width: 140px">
+                  <button class="btn btn-outline-secondary" (click)="changeQty(-1)"><i class="fa fa-minus"></i></button>
+                  <input class="form-control text-center" [value]="quantity()" readonly />
+                  <button class="btn btn-outline-secondary" (click)="changeQty(1)"><i class="fa fa-plus"></i></button>
+                </div>
+                <button class="btn btn-brand btn-lg" (click)="addToCart()"><i class="fa fa-cart-plus"></i> Ajouter au panier</button>
+              </div>
+              @if (added()) {
+                <div class="alert alert-success mt-3 py-2">
+                  <i class="fa fa-check"></i> Ajouté au panier — <a routerLink="/panier" class="alert-link">voir le panier</a>
+                </div>
+              }
+            } @else {
+              <p class="text-danger fw-semibold"><i class="fa fa-times-circle"></i> Rupture de stock</p>
+            }
+          </div>
+        </div>
+      }
+    }
+    @default {
+      <div class="text-center py-5"><div class="spinner-border text-warning"></div></div>
+    }
+  }
+</div>

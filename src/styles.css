@@ -1,0 +1,11 @@
+/* Bootstrap et font-awesome sont chargés via angular.json (tableau "styles") */
+:root { --brand: #b5562f; --brand-dark: #8f4122; --cream: #faf7f2; }
+body { background: var(--cream); }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn-brand:hover, .btn-brand:focus { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+.text-brand { color: var(--brand) !important; }
+.card-product { transition: transform .2s, box-shadow .2s; }
+.card-product:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12) !important; }
+.card-product .card-img-top { aspect-ratio: 4/3; object-fit: cover; }
+.thumb { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; }
+.stat-icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1.4rem; }

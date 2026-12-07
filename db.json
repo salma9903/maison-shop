@@ -1,0 +1,295 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "Cuisine",
+      "icon": "fa-cutlery"
+    },
+    {
+      "id": 2,
+      "name": "Salon",
+      "icon": "fa-television"
+    },
+    {
+      "id": 3,
+      "name": "Chambre",
+      "icon": "fa-bed"
+    },
+    {
+      "id": 4,
+      "name": "Salle de bain",
+      "icon": "fa-bath"
+    },
+    {
+      "id": 5,
+      "name": "Décoration",
+      "icon": "fa-paint-brush"
+    },
+    {
+      "id": 6,
+      "name": "Rangement",
+      "icon": "fa-archive"
+    }
+  ],
+  "products": [
+    {
+      "name": "Poêle antiadhésive Ø28 cm",
+      "description": "Revêtement céramique sans PFOA, compatible tous feux dont induction.",
+      "price": 129,
+      "oldPrice": 200,
+      "quantity": 14,
+      "categoryId": 1,
+      "image": "https://api.edmproduct.com/storage/productos/78700.jpg?v=1664803677",
+      "rating": 4.6,
+      "selected": true,
+      "available": true,
+      "id": 1
+    },
+    {
+      "name": "Service de table 18 pièces",
+      "description": "Porcelaine blanche émaillée : 6 assiettes plates, 6 creuses et 6 à dessert.",
+      "price": 89,
+      "oldPrice": null,
+      "quantity": 20,
+      "categoryId": 1,
+      "image": "https://a.assecobs.com/_img/igmar/016f3772-7659-4d4d-8600-8491f078e780/service-de-table-18-pi%C3%A8ces-pour-6-personnes-assiettes-en-porcelaine-fleurs-ensemble-vaisselle.jpg",
+      "rating": 4.4,
+      "selected": false,
+      "available": true,
+      "id": 2
+    },
+    {
+      "name": "Bocaux en verre hermétiques (x6)",
+      "description": "Bocaux 1 L avec couvercle en bambou, idéaux pour pâtes, riz et épices.",
+      "price": 45,
+      "oldPrice": null,
+      "quantity": 35,
+      "categoryId": 6,
+      "image": "https://media.adeo.com/mkp/5a46fc1bd8f30e6a75ff3d1445cc1f83/media.jpg?width=3000&height=3000&format=jpg&quality=80&fit=bounds",
+      "rating": 4.7,
+      "selected": true,
+      "available": true,
+      "id": 3
+    },
+    {
+      "name": "Coussin décoratif en lin",
+      "description": "Housse 45×45 cm en lin lavé, garnissage inclus. Coloris terracotta.",
+      "price": 32,
+      "oldPrice": null,
+      "quantity": 40,
+      "categoryId": 2,
+      "image": "https://www.jysk.ca/media/catalog/product/m/i/micha-latte-cushion-1.jpg?quality=80&fit=bounds&height=520&width=520&canvas=520:520",
+      "rating": 4.3,
+      "selected": false,
+      "available": true,
+      "id": 4
+    },
+    {
+      "name": "Plaid tricoté grosse maille",
+      "description": "Plaid 130×170 cm ultra doux pour canapé ou lit.",
+      "price": 69,
+      "oldPrice": 85,
+      "quantity": 12,
+      "categoryId": 2,
+      "image": "https://coolinwool.com/cdn/shop/products/ed883aede1ee405a5d35b7cdef23fc79.jpg?v=1519927460&width=2000",
+      "rating": 4.8,
+      "selected": true,
+      "available": true,
+      "id": 5
+    },
+    {
+      "name": "Parure de lit en coton",
+      "description": "Housse de couette 220×240 cm + 2 taies, 100 % coton percale.",
+      "price": 119,
+      "oldPrice": null,
+      "quantity": 9,
+      "categoryId": 3,
+      "image": "https://www.casa-square.com/10196-large_default/parure-de-lit-en-coton-satine-magnolia-green.jpg",
+      "rating": 4.5,
+      "selected": false,
+      "available": true,
+      "id": 6
+    },
+    {
+      "name": "Lampe de chevet en céramique",
+      "description": "Pied en céramique fait main, abat-jour en lin, ampoule E27 non incluse.",
+      "price": 75,
+      "oldPrice": null,
+      "quantity": 2,
+      "categoryId": 3,
+      "image": "https://fiollahome.com/cdn/shop/files/veilleuse-ceramique-bleu-blanc-abat-jour.webp?v=1794949934&width=2048",
+      "rating": 4.2,
+      "selected": false,
+      "available": true,
+      "id": 7
+    },
+    {
+      "name": "Lot de 4 serviettes de bain",
+      "description": "Coton éponge 550 g/m² : 2 serviettes 50×100 et 2 draps de bain 70×140.",
+      "price": 59,
+      "oldPrice": null,
+      "quantity": 25,
+      "categoryId": 4,
+      "image": "https://sweetcorner.tn/wp-content/uploads/2025/12/150-1000x1250.jpg.webp",
+      "rating": 4.6,
+      "selected": false,
+      "available": true,
+      "id": 8
+    },
+    {
+      "name": "Flacons distributeurs de savon (x2)",
+      "description": "Flacon en verre 350 ml avec pompe inox et socle en bambou.",
+      "price": 22,
+      "oldPrice": null,
+      "quantity": 50,
+      "categoryId": 4,
+      "image": "https://m.media-amazon.com/images/I/61T22RjByvL._AC_UF1000,1000_QL80_.jpg",
+      "rating": 4.1,
+      "selected": false,
+      "available": true,
+      "id": 9
+    },
+    {
+      "name": "Miroir rond mural Ø60",
+      "description": "Miroir rond à cadre fin, idéal au-dessus d’une console ou dans l’entrée. Fixation murale incluse.",
+      "price": 99,
+      "oldPrice": 120,
+      "quantity": 6,
+      "categoryId": 5,
+      "image": "https://media.castorama.fr/is/image/Castorama/miroir-mural-rond-en-aluminium-dore-60-cm-ornami-matis~3661733092730_10i_FR_CF?$MOB_PREV$&$width=1200&$height=1200",
+      "rating": 4.7,
+      "selected": true,
+      "available": true,
+      "id": 10
+    },
+    {
+      "name": "Vase en terre cuite de Nabeul",
+      "description": "Vase artisanal, hauteur 30 cm.",
+      "price": 38,
+      "oldPrice": null,
+      "quantity": 18,
+      "categoryId": 5,
+      "image": "https://www.carthago-deco.fr/wp-content/uploads/2026/09/ChatGPT-Image-23-juin-2026-a-13_26_21-600x750.png",
+      "rating": 4.9,
+      "selected": true,
+      "available": true,
+      "id": 11
+    },
+    {
+      "name": "Panier de rangement tressé",
+      "description": "Panier en fibres naturelles tressées à la main, pour plaids, jouets ou plantes.",
+      "price": 55,
+      "oldPrice": null,
+      "quantity": 0,
+      "categoryId": 6,
+      "image": "https://lineawood.com/cdn/shop/files/panier-rangement-tresse-jonc-de-mer-3-compartiments-le-triorio-1.webp?v=1781014303",
+      "rating": 4.4,
+      "selected": false,
+      "available": true,
+      "id": 12
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "fullName": "Administrateur",
+      "email": "admin@maison.tn",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "fullName": "Sami Ben Ali",
+      "email": "client@maison.tn",
+      "password": "client123",
+      "role": "client"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "userId": 2,
+      "customer": {
+        "fullName": "Sami Ben Ali",
+        "email": "client@maison.tn",
+        "phone": "22123456",
+        "address": "12 rue de Marseille",
+        "city": "Tunis"
+      },
+      "items": [
+        {
+          "productId": 1,
+          "name": "Poêle antiadhésive Ø28 cm",
+          "price": 129,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1581622558638-818128465982?auto=format&fit=crop&w=600&h=450&q=70"
+        },
+        {
+          "productId": 4,
+          "name": "Coussin décoratif en lin",
+          "price": 32,
+          "quantity": 2,
+          "image": "https://images.unsplash.com/photo-1629949009765-40fc74c9ec21?auto=format&fit=crop&w=600&h=450&q=70"
+        }
+      ],
+      "subtotal": 193,
+      "shipping": 8,
+      "total": 201,
+      "payment": "livraison",
+      "status": "livrée",
+      "date": "2026-11-28T10:15:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 2,
+      "customer": {
+        "fullName": "Sami Ben Ali",
+        "email": "client@maison.tn",
+        "phone": "22123456",
+        "address": "12 rue de Marseille",
+        "city": "Tunis"
+      },
+      "items": [
+        {
+          "productId": 10,
+          "name": "Miroir rond mural Ø60",
+          "price": 99,
+          "quantity": 1,
+          "image": "https://images.unsplash.com/photo-1724004546145-3248a5f8dc4a?auto=format&fit=crop&w=600&h=450&q=70"
+        }
+      ],
+      "subtotal": 99,
+      "shipping": 8,
+      "total": 107,
+      "payment": "carte",
+      "status": "en attente",
+      "date": "2026-12-04T16:40:00.000Z"
+    },
+    {
+      "userId": 2,
+      "customer": {
+        "fullName": "Sami Ben Ali",
+        "email": "client@maison.tn",
+        "phone": "55666444",
+        "address": "cité el ons",
+        "city": "Sfax"
+      },
+      "items": [
+        {
+          "productId": 7,
+          "name": "Lampe de chevet en céramique",
+          "price": 75,
+          "quantity": 1,
+          "image": "https://fiollahome.com/cdn/shop/files/veilleuse-ceramique-bleu-blanc-abat-jour.webp?v=1794949934&width=2048"
+        }
+      ],
+      "subtotal": 75,
+      "shipping": 8,
+      "total": 83,
+      "payment": "livraison",
+      "status": "livrée",
+      "date": "2026-12-07T14:25:58.839Z",
+      "id": 3
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<h2 class="mb-4">Gestion des commandes</h2>
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <select class="form-select w-auto" [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)">
+    <option value="">Tous les statuts</option>
+    @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+  </select>
+  <input class="form-control w-auto" type="search" placeholder="Client, ville ou n°…"
+         [ngModel]="search()" (ngModelChange)="search.set($event)" />
+</div>
+
+@if (loading()) {
+  <div class="text-center py-5"><div class="spinner-border text-warning"></div></div>
+} @else {
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr><th>N°</th><th>Date</th><th>Client</th><th>Ville</th><th>Paiement</th><th>Total</th><th style="width: 170px">Statut</th><th class="text-end">Actions</th></tr>
+        </thead>
+        <tbody>
+          @for (o of filtered(); track o.id) {
+            <tr>
+              <td>{{ o.id }}</td>
+              <td>{{ o.date | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ o.customer.fullName }}<br /><small class="text-muted">{{ o.customer.phone }}</small></td>
+              <td>{{ o.customer.city }}</td>
+              <td><i class="fa" [class]="o.payment === 'carte' ? 'fa-credit-card' : 'fa-money'"></i> {{ o.payment }}</td>
+              <td class="fw-semibold">{{ o.total | dt }}</td>
+              <td>
+                <select class="form-select form-select-sm" [ngModel]="o.status" (ngModelChange)="onChangeStatus(o, $event)">
+                  @for (s of statuses; track s) { <option [value]="s">{{ s }}</option> }
+                </select>
+              </td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-sm btn-outline-secondary me-1" (click)="toggle(o.id)" title="Détails">
+                  <i class="fa" [class]="expanded() === o.id ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="onDelete(o)"><span class="fa fa-trash-o"></span></button>
+              </td>
+            </tr>
+            @if (expanded() === o.id) {
+              <tr class="table-light">
+                <td colspan="8">
+                  <div class="row">
+                    <div class="col-md-5 small">
+                      <strong>Livraison</strong><br />
+                      {{ o.customer.fullName }} — {{ o.customer.email }}<br />
+                      {{ o.customer.address }}, {{ o.customer.city }}<br />
+                      <span class="badge {{ STATUS_BADGE[o.status] }} mt-1">{{ o.status }}</span>
+                    </div>
+                    <div class="col-md-7">
+                      @for (it of o.items; track it.productId) {
+                        <div class="d-flex justify-content-between small">
+                          <span>{{ it.quantity }} × {{ it.name }}</span><span>{{ it.price * it.quantity | dt }}</span>
+                        </div>
+                      }
+                      <div class="d-flex justify-content-between small text-muted"><span>Livraison</span><span>{{ o.shipping | dt }}</span></div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr><td colspan="8" class="text-center text-muted py-4">Aucune commande</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

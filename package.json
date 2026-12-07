@@ -1,0 +1,32 @@
+{
+  "name": "maison-shop",
+  "version": "2.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "concurrently \"ng serve -o\" \"json-server --watch db.json --port 3000\"",
+    "api": "json-server --watch db.json --port 3000",
+    "build": "ng build"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/compiler": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/forms": "^19.2.0",
+    "@angular/platform-browser": "^19.2.0",
+    "@angular/router": "^19.2.0",
+    "bootstrap": "^5.3.3",
+    "font-awesome": "^4.7.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0",
+    "zone.js": "~0.15.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^19.2.0",
+    "@angular/cli": "^19.2.0",
+    "@angular/compiler-cli": "^19.2.0",
+    "concurrently": "^9.1.0",
+    "json-server": "^0.17.4",
+    "typescript": "~5.7.2"
+  }
+}

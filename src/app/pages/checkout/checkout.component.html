@@ -1,0 +1,92 @@
+<div class="container py-4">
+  @if (confirmed(); as order) {
+    <div class="text-center py-5">
+      <i class="fa fa-check-circle fa-5x text-success mb-3"></i>
+      <h1>Merci pour votre commande !</h1>
+      <p>Votre commande <strong>n° {{ order.id }}</strong> d'un montant de <strong>{{ order.total | dt }}</strong> a bien été enregistrée.</p>
+      <div class="d-flex gap-2 justify-content-center">
+        <a routerLink="/mes-commandes" class="btn btn-brand">Suivre mes commandes</a>
+        <a routerLink="/" class="btn btn-outline-secondary">Retour à l'accueil</a>
+      </div>
+    </div>
+  } @else if (cart.items().length === 0) {
+    <div class="text-center py-5">
+      <p class="text-muted">Votre panier est vide.</p>
+      <a routerLink="/catalogue" class="btn btn-brand">Voir le catalogue</a>
+    </div>
+  } @else {
+    <h1 class="mb-4">Finaliser la commande</h1>
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <form [formGroup]="form" (ngSubmit)="submit()" class="card border-0 shadow-sm" novalidate>
+          <div class="card-body">
+            <h5 class="mb-3">Informations de livraison</h5>
+            <div class="mb-3">
+              <label class="form-label">Nom complet</label>
+              <input class="form-control" formControlName="fullName" [class.is-invalid]="isInvalid('fullName')" />
+              <div class="invalid-feedback">Nom requis (3 caractères min.)</div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">E-mail</label>
+                <input class="form-control" type="email" formControlName="email" [class.is-invalid]="isInvalid('email')" />
+                <div class="invalid-feedback">E-mail invalide</div>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Téléphone</label>
+                <input class="form-control" type="tel" formControlName="phone" placeholder="22123456" [class.is-invalid]="isInvalid('phone')" />
+                <div class="invalid-feedback">8 chiffres requis</div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Adresse</label>
+              <input class="form-control" formControlName="address" [class.is-invalid]="isInvalid('address')" />
+              <div class="invalid-feedback">Adresse requise</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Gouvernorat</label>
+              <select class="form-select" formControlName="city" [class.is-invalid]="isInvalid('city')">
+                <option value="" disabled>Choisir…</option>
+                @for (c of cities; track c) { <option [value]="c">{{ c }}</option> }
+              </select>
+              <div class="invalid-feedback">Choisissez un gouvernorat</div>
+            </div>
+
+            <h5 class="mt-4 mb-3">Paiement</h5>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" id="pay1" formControlName="payment" value="livraison" />
+              <label class="form-check-label" for="pay1"><i class="fa fa-money"></i> Paiement à la livraison</label>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="radio" id="pay2" formControlName="payment" value="carte" />
+              <label class="form-check-label" for="pay2"><i class="fa fa-credit-card"></i> Carte bancaire (simulation)</label>
+            </div>
+
+            @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+            <button type="submit" class="btn btn-brand btn-lg w-100" [disabled]="saving()">
+              @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+              Confirmer la commande — {{ cart.total() | dt }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <h5 class="mb-3">Votre commande</h5>
+            @for (item of cart.items(); track item.product.id) {
+              <div class="d-flex justify-content-between small mb-2">
+                <span>{{ item.quantity }} × {{ item.product.name }}</span>
+                <span>{{ item.product.price * item.quantity | dt }}</span>
+              </div>
+            }
+            <hr />
+            <div class="d-flex justify-content-between"><span>Livraison</span><span>{{ cart.shipping() === 0 ? 'Gratuite' : (cart.shipping() | dt) }}</span></div>
+            <div class="d-flex justify-content-between fw-bold fs-5 mt-2"><span>Total</span><span>{{ cart.total() | dt }}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

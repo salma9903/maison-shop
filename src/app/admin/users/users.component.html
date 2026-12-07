@@ -1,0 +1,24 @@
+<h2 class="mb-4">Gestion des utilisateurs</h2>
+@if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+<div class="card border-0 shadow-sm">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr><th>ID</th><th>Nom</th><th>E-mail</th><th>Rôle</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+      @for (u of users(); track u.id) {
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.fullName }} @if (isMe(u)) { <span class="badge text-bg-light">vous</span> }</td>
+          <td>{{ u.email }}</td>
+          <td><span class="badge" [class]="u.role === 'admin' ? 'text-bg-dark' : 'text-bg-info'">{{ u.role }}</span></td>
+          <td class="text-end text-nowrap">
+            <button class="btn btn-sm btn-outline-secondary me-1" [disabled]="isMe(u)" (click)="onToggleRole(u)" title="Changer le rôle">
+              <i class="fa fa-exchange"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" [disabled]="isMe(u)" (click)="onDelete(u)"><span class="fa fa-trash-o"></span></button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

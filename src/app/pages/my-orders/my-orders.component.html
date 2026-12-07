@@ -1,0 +1,32 @@
+<div class="container py-4">
+  <h1 class="mb-4"><i class="fa fa-list-alt"></i> Mes commandes</h1>
+  @switch (state()?.dataState) {
+    @case (DataStateEnum.ERROR) { <div class="alert alert-danger">{{ state()?.errorMessage }}</div> }
+    @case (DataStateEnum.LOADED) {
+      @for (o of state()?.data; track o.id) {
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span><strong>Commande n° {{ o.id }}</strong> — {{ o.date | date: 'dd/MM/yyyy HH:mm' }}</span>
+            <span class="badge {{ STATUS_BADGE[o.status] }}">{{ o.status }}</span>
+          </div>
+          <ul class="list-group list-group-flush">
+            @for (it of o.items; track it.productId) {
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <img [src]="it.image" class="thumb" [alt]="it.name" />
+                <span class="flex-grow-1">{{ it.quantity }} × {{ it.name }}</span>
+                <span>{{ it.price * it.quantity | dt }}</span>
+              </li>
+            }
+          </ul>
+          <div class="card-footer bg-white text-end fw-bold">Total : {{ o.total | dt }}</div>
+        </div>
+      } @empty {
+        <div class="text-center py-5">
+          <p class="text-muted">Vous n'avez encore passé aucune commande.</p>
+          <a routerLink="/catalogue" class="btn btn-brand">Découvrir le catalogue</a>
+        </div>
+      }
+    }
+    @default { <div class="text-center py-5"><div class="spinner-border text-warning"></div></div> }
+  }
+</div>

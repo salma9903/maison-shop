@@ -1,0 +1,57 @@
+<nav class="navbar navbar-expand-lg bg-dark navbar-dark sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/">
+      <i class="fa fa-home text-warning"></i> Maison<span class="text-warning">&amp;</span>Co
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <!-- Links -->
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/catalogue" routerLinkActive="active">Catalogue</a>
+        </li>
+        @if (auth.isAdmin()) {
+          <li class="nav-item">
+            <a class="nav-link text-warning" routerLink="/admin" routerLinkActive="active">
+              <i class="fa fa-cogs"></i> Espace admin
+            </a>
+          </li>
+        }
+      </ul>
+
+      <ul class="navbar-nav align-items-lg-center gap-lg-2">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/panier" routerLinkActive="active">
+            <i class="fa fa-shopping-cart"></i> Panier
+            @if (cart.count() > 0) {
+              <span class="badge rounded-pill text-bg-warning">{{ cart.count() }}</span>
+            }
+          </a>
+        </li>
+        @if (auth.user(); as u) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/mes-commandes" routerLinkActive="active">
+              <i class="fa fa-list-alt"></i> Mes commandes
+            </a>
+          </li>
+          <li class="nav-item"><span class="navbar-text small me-2">Bonjour, {{ u.fullName }}</span></li>
+          <li class="nav-item">
+            <button class="btn btn-sm btn-outline-light" (click)="auth.logout()">
+              <i class="fa fa-sign-out"></i> Déconnexion
+            </button>
+          </li>
+        } @else {
+          <li class="nav-item">
+            <a class="btn btn-sm btn-warning" routerLink="/login"><i class="fa fa-user"></i> Connexion</a>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</nav>
